@@ -1,0 +1,1 @@
+CaPTk, 2019 | [About CaPTk](https://www.cbica.upenn.edu/captk) | Please report any issues [here](https://github.com/CBICA/CaPTk/issues)
