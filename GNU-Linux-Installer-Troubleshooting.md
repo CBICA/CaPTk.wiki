@@ -11,3 +11,11 @@ If your installer is warning you that the MD5 checksums do not match, this means
   3) Part of the installer was modified
 
 In all of the above cases, the best solution is to delete the installer and download a new copy.
+
+## dlopen(): error loading libfuse.so.2 (FUSE not installed)
+
+This error will occur after the installation process when you try to run the CaPTk AppImage for the first time.
+
+The AppImage requires FUSE to run (Filesystem in Userspace (FUSE) is a system that lets non-root users mount filesystems). You can read more about AppImages and FUSE, and about how to install and setup FUSE if you don't have it [here](https://github.com/AppImage/AppImageKit/wiki/FUSE).
+
+If you do not want to install FUSE, the contents of the AppImage can be extracted by running the CaPTk AppImage with the `--appimage-extract` flag. 
