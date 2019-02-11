@@ -18,4 +18,4 @@ This error will occur after the installation process when you try to run the CaP
 
 The AppImage requires FUSE to run (Filesystem in Userspace (FUSE) is a system that lets non-root users mount filesystems). You can read more about AppImages and FUSE, and about how to install and setup FUSE if you don't have it [here](https://github.com/AppImage/AppImageKit/wiki/FUSE).
 
-If you do not want to install FUSE, the contents of the AppImage can be extracted by running the CaPTk AppImage with the `--appimage-extract` flag. 
+If you do not want to install FUSE, the contents of the AppImage can be extracted by running the CaPTk AppImage with the `--appimage-extract` flag. This will create a `squashfs-root` folder. Inside, the `AppRun` symbolic link will start CaPTk if ran.
