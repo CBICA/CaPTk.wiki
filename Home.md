@@ -11,3 +11,4 @@ You can find the most up-to-date information about CaPTk on our official page: h
 The following are links to comprehensive guides on the wiki of how to get a CaPTk build from scratch
 
 - [Linux](https://github.com/CBICA/CaPTk/wiki/GNU-Linux-Compilation-Guide)
+- [macOS](https://github.com/CBICA/CaPTk/wiki/macOS-Compilation-Guide)
