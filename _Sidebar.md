@@ -1,3 +1,6 @@
+# Compiling from Sources
+- [Superbuild Dependency Managment](https://github.com/CBICA/CaPTk/wiki/Dependency-Management)
+
 # GNU/Linux Guides
 - [Compiling CaPTk for GNU/Linux](https://github.com/CBICA/CaPTk/wiki/GNU-Linux-Compilation-Guide)
 - [Packaging a CaPTk Installer on GNU/Linux](https://github.com/CBICA/CaPTk/wiki/GNU-Linux-Packaging-Deploying-Qt-on-Linux)
