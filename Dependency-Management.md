@@ -1,0 +1,1 @@
+All the dependencies are handled using a CMake Superbuild system. For details, refer to the following section: https://github.com/CBICA/CaPTk/tree/master/cmake_modules#superbuild
