@@ -1,4 +1,4 @@
-# Compiling from Sources
+# Superbuild
 - [Superbuild Dependency Managment](https://github.com/CBICA/CaPTk/wiki/Dependency-Management)
 
 # GNU/Linux Guides
