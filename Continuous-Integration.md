@@ -114,6 +114,8 @@ Enterprise Travis is effectively the same as normal Travis, however it can be ra
 
 Some of the issues are obviously going to be setting up and maintaining Travis CI on the cluster, and pricing which Travis makes VERY opaque. It seems like the only way to get pricing is to get in touch with Travis CI directly, and if it has 'enterprise' in the name, it's probably going to be pricey.
 
+[Source](https://enterprise.travis-ci.com/)
+
 ### Cluster Only
 
 Mainly suggesting this one more of a mental exercise rather than a serious alternative, because having our own CI solution on the cluster means that we need to develop that infrastructure in house along with all of the GitHub web hooks and CI runners. This option would take the most amount of time, probably require the most amount of maintenance, but in exchange would give us the most control possible over our CI.
