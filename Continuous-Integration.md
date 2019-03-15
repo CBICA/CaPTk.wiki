@@ -34,6 +34,8 @@ Azure pipelines was avoided mostly due to the configuration methods. Travis CI a
 
 Azure does have some benefits such as "unlimited" build times and great support for windows (It's a MS product after all), however Travis's ease of use won out.
 
+I've seen how ITK does their CI and it appears as if there is Travis CI style configs with support for bash scripts, so I think Azure is ultimately very feasible, as long as the current CI scripts are able to be ported over 100%.
+
 ## The Current Setup
 
 So what solution is CaPTk using right now, and how is it configured?
@@ -85,7 +87,7 @@ AppVeyor and CircleCI have the exact same issues Travis has.
 
 #### Circle CI
 
-- Monthly build limit of 1000 minutes at the free tier. CaPTk pessimistically takes 120 of those per *individual Linux build*, meaning at most we get 8.3 linux builds, or perhaps more accurately, *8 commits from a linux machine **per month***.
+- Monthly build limit of 1000 minutes at the free tier. CaPTk pessimistically takes 120 of those per individual Linux build, meaning at most we get 8.3 linux builds, or perhaps more accurately, 8 commits from a linux machine *per month*.
 - You get one container for free, meaning we need to pay for all the other OS's we need to test.
 
 [Source](https://circleci.com/pricing/)
@@ -98,7 +100,7 @@ These solutions really are only good to waste time running into the same issues 
 
 Azure has unlimited build times and great support for windows, which are both very good things that Travis CI lacks. Azure allows for 10 concurrent jobs at the free tier which I don't necessarily will become an issue unless we discover 7 new operating systems that we need to support.
 
-My primary concern with Azure is the Linux and OSX side of things, because representing the current processes for both of those platforms as pipelines and not as bash scripts sounds like an incredibly time-intensive task as the various quirks of Azure are uncovered. Unless Azure has a native way of running a bash script to do a build, there will be a significant time investment.
+My primary concern with Azure is the Linux and OSX side of things, because representing the current processes for both of those platforms as pipelines and not as bash scripts sounds like an incredibly time-intensive task as the various quirks of Azure are uncovered. Unless Azure has a native way of running a bash script to do a build, there will be a significant time investment, and it appears that it does. 
 
 Azure also allows us to have a self-hosted job provided the team is small (under 5 people) which could prove to be useful, but then we would be constrained by an 1800 minute monthly limit, which makes this option fairly useless for the same reasons as CircleCI.
 
