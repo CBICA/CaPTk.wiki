@@ -2,7 +2,7 @@
 
 ## OS Requirements
 
-CaPTk can be built and packaged on macOS 10.12 (Sierra) equivalents and later, as required by Qt 5.11.
+CaPTk can be built and packaged on macOS 10.12 (Sierra) equivalents and later, as required by Qt 5.12.
 
 ## Library/Compiler Dependencies
 
@@ -20,22 +20,16 @@ If this is your first time building CaPTk, the Superbuild is the best option to 
 1. Navigate to the root directory of CaPTk (typically the folder where the repository was cloned to)
 2. Create a build directory and navigate to it: 
 ```
-mkdir build && cd build
+mkdir bin && cd bin
 ```
 3. For cmake to be able to find LaTeX, run:
 ```
 export CMAKE_PREFIX_PATH=/Library/TeX/texbin 
 ```
-4. Run cmake. It will automatically detect that you need a Superbuild:
-```cmake ..```
-5. Before building the dependencies, link Qt:
+4. Run cmake (twice). This is for OpenMP to be found. Cmake will automatically detect that you need a Superbuild:
 ```
-rm -rf /usr/local/opt/qt
-rm -rf /usr/local/Cellar/qt
-cp -r qt /usr/local/Cellar/qt
-brew link --force qt
-
-export CMAKE_PREFIX_PATH="${TRAVIS_BUILD_DIR}/bin/qt/5.11.2/lib/cmake/Qt5:${TRAVIS_BUILD_DIR}/bin/qt/5.11.2/bin:$CMAKE_PREFIX_PATH"
+cmake ../ -DCMAKE_INSTALL_PREFIX="./superbuild"
+cmake ../ -DCMAKE_INSTALL_PREFIX="./superbuild"
 ```
 5. Build OpenCV, ITK, and VTK: 
 ```
@@ -51,13 +45,41 @@ export CXX=/usr/local/opt/llvm/bin/clang++
 export LDFLAGS="-L/usr/local/opt/llvm/lib"
 export CPPFLAGS="-L/usr/local/opt/llvm/include"
 
-export CMAKE_PREFIX_PATH="{path to your root CaPTk directory}/bin/ITK-build:$CMAKE_PREFIX_PATH"
-
-cmake -DCMAKE_C_COMPILER=/usr/local/opt/llvm/bin/clang -DCMAKE_CXX_COMPILER=/usr/local/opt/llvm/bin/clang++ ..
+cmake ../
+cmake ../
 ```
-6. If you see an `OpenMP_C_LIBS not found` error, rerun the cmake command in step 5.
 7. Run `make` or `make -j n` to build CaPTk
 
 ### Packaging
 
 Once the make command has finished, run `$ make package` to package CaPTk using `macdeployqt` to generate a `.app` bundle
+
+To generate a `.pkg`, run the following commands in the CaPTk source directory
+```
+pkgbuild --version 1.6.2.RC --identifier com.cbica.captk --install-location /Applications --component ./_CPack_Packages/OSX/DragNDrop/CaPTk_1.6.2.RC/CaPTk_1.6.2.RC.app/  ./CaPTk_1.6.2.RC.pkg
+```
+```
+productbuild --synthesize --package CaPTk_1.6.2.RC.pkg ./distribution.xml
+```
+```
+echo '<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="1">
+    <title>CaPTk_1.6.2.RC</title>
+    <license file="Combined.txt"></license>
+    <pkg-ref id="com.cbica.captk"/>
+    <options customize="never" require-scripts="false"/>
+    <choices-outline>
+        <line choice="default">
+            <line choice="com.cbica.captk"/>
+        </line>
+    </choices-outline>
+    <choice id="default"/>
+    <choice id="com.cbica.captk" visible="false">
+        <pkg-ref id="com.cbica.captk"/>
+    </choice>
+    <pkg-ref id="com.cbica.captk" version="1.6.2.RC" onConclusion="none">CaPTk_1.6.2.RC.pkg</pkg-ref>
+</installer-gui-script>' > "./distribution.xml"
+```
+```
+productbuild --distribution ./distribution.xml --resources ./_CPack_Packages/OSX/DragNDrop/CaPTk_1.6.2.RC/CaPTk_1.6.2.RC.app/Contents/Resources/license/ --package-path . ./CaPTk_1.6.2.RC_Installer.pkg
+```
