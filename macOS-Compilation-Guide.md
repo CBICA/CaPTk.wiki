@@ -54,9 +54,11 @@ cmake ../
 
 Once the make command has finished, run `$ make package` to package CaPTk using `macdeployqt` to generate a `.app` bundle
 
+macOS added a new directory level and one has to go through something called ALL_IN_ONE
+
 To generate a `.pkg`, run the following commands in the CaPTk source directory
 ```
-pkgbuild --version 1.6.2.RC --identifier com.cbica.captk --install-location /Applications --component ./_CPack_Packages/OSX/DragNDrop/CaPTk_1.6.2.RC/CaPTk_1.6.2.RC.app/  ./CaPTk_1.6.2.RC.pkg
+pkgbuild --version $version --identifier com.cbica.captk --install-location /Applications --component $(Build.SourcesDirectory)/bin/_CPack_Packages/OSX/DragNDrop/CaPTk_$version/ALL_IN_ONE/CaPTk_$version.app/  ./CaPTk_$version.pkg
 ```
 ```
 productbuild --synthesize --package CaPTk_1.6.2.RC.pkg ./distribution.xml
@@ -81,5 +83,5 @@ echo '<?xml version="1.0" encoding="utf-8"?>
 </installer-gui-script>' > "./distribution.xml"
 ```
 ```
-productbuild --distribution ./distribution.xml --resources ./_CPack_Packages/OSX/DragNDrop/CaPTk_1.6.2.RC/CaPTk_1.6.2.RC.app/Contents/Resources/license/ --package-path . ./CaPTk_1.6.2.RC_Installer.pkg
+productbuild --distribution ./distribution.xml --resources $(Build.SourcesDirectory)/bin/_CPack_Packages/OSX/DragNDrop/CaPTk_$version/ALL_IN_ONE/CaPTk_$version.app/Contents/Resources/license/ --package-path . ./CaPTk_$pkgname.pkg
 ```
