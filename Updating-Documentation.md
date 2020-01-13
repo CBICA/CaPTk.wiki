@@ -16,4 +16,4 @@
 
 4. Push all changes (including the HTML files in the ```${CaPTk_Sources}/docs``` folder) to your fork. 
 
-5. Once your fork gets merged with the master, the main documentation location referenced above, is updated.
+5. Once your fork gets merged with the master, the main documentation location, i.e., https://cbica.github.io/CaPTk/, gets updated _automatically_.
