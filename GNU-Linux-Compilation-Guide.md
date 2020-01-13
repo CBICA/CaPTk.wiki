@@ -32,15 +32,7 @@ If you are not using an Ubuntu variant, or a Debian-based distribution, make sur
 
 ## Compiling
 
-### Superbuild
-
-If this is your first time building CaPTk, the superbuild is the best option to pull in the external dependencies (OpenCV, VTK, ITK, Qt). It is assumed that you either downloaded the latest commit over git or extracted the zip file with the CaPTk source. 
-
-1. Navigate to the root directory of CaPTk (typically the folder where the repository was cloned to)
-2. Create a build directory and navigate to it: `$ mkdir build && cd build`
-3. Run cmake. It will automatically detect that you need a superbuild. This command will also make sure you don't build the docs (Read more about this below): `$ cmake -DBUILD_DOCUMENTATION=OFF ..`
-4. Build OpenCV, ITK, and VTK: `$ make` (Optionally, if your computer can handle it: `$ make -j` will run with multiple threads. This is ideal for CaPTk.)
-5. Repeat step 3 and 4. This time cmake will detect the dependencies and build CaPTk.
+https://cbica.github.io/CaPTk/tr_integration.html#tr_sourceBuid
 
 #### Building with Documentation on
 
