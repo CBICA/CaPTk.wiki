@@ -1,8 +1,8 @@
 # Developer Resources
-- [Updating Documentation](https://github.com/CBICA/CaPTk/wiki/Updating-Documentation)
-- [Creating a New Release](https://github.com/CBICA/CaPTk/wiki/Creating-a-new-Release)
 - [Building CaPTk from Source](https://cbica.github.io/CaPTk/tr_integration.html#tr_sourceBuid)
+- [Updating Documentation](https://github.com/CBICA/CaPTk/wiki/Updating-Documentation)
 - [Adding/Updating Binaries](https://github.com/CBICA/CaPTk/blob/master/binaries/README.md)
+- [Creating a New Release](https://github.com/CBICA/CaPTk/wiki/Creating-a-new-Release)
 
 # Superbuild
 - [Superbuild Dependency Managment](https://github.com/CBICA/CaPTk/tree/master/cmake_modules#superbuild)
