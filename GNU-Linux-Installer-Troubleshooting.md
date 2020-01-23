@@ -21,3 +21,7 @@ The AppImage requires FUSE to run (Filesystem in Userspace (FUSE) is a system th
 ### Fallback
 
 If you do not want to install FUSE, the contents of the AppImage can be extracted by running the CaPTk AppImage with the `--appimage-extract` flag. This will create a `squashfs-root` folder. Inside, the `AppRun` symbolic link will start CaPTk if ran.
+
+### More Information in FAQ
+
+https://cbica.github.io/CaPTk/FAQ.html#gs_FAQ_5
