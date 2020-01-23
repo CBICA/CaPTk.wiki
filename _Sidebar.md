@@ -1,13 +1,15 @@
+# Developer Resources
+- [Updating Documentation](https://github.com/CBICA/CaPTk/wiki/Updating-Documentation)
+- [Creating a New Release](https://github.com/CBICA/CaPTk/wiki/Creating-a-new-Release)
+- [Building CaPTk from Source](https://cbica.github.io/CaPTk/tr_integration.html#tr_sourceBuid)
+
 # Superbuild
-- [Superbuild Dependency Managment](https://github.com/CBICA/CaPTk/wiki/Dependency-Management)
+- [Superbuild Dependency Managment](https://github.com/CBICA/CaPTk/tree/master/cmake_modules#superbuild)
 
 # GNU/Linux Guides
-- [Compiling CaPTk for GNU/Linux](https://github.com/CBICA/CaPTk/wiki/GNU-Linux-Compilation-Guide)
+- [Notes on Compiling CaPTk for GNU/Linux](https://github.com/CBICA/CaPTk/wiki/GNU-Linux-Compilation-Guide)
 - [Packaging a CaPTk Installer on GNU/Linux](https://github.com/CBICA/CaPTk/wiki/GNU-Linux-Packaging-Deploying-Qt-on-Linux)
-
-## Troubleshooting
 - [GNU/Linux Installer Troubleshooting](https://github.com/CBICA/CaPTk/wiki/GNU-Linux-Installer-Troubleshooting)
 
 # macOS Guides
-- [Compiling CaPTk for macOS](https://github.com/CBICA/CaPTk/wiki/macOS-Compilation-Guide)
-
+- [Notes on Compiling CaPTk for macOS](https://github.com/CBICA/CaPTk/wiki/macOS-Compilation-Guide)
