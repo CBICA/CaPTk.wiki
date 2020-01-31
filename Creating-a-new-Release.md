@@ -20,4 +20,9 @@ Project Page is https://www.nitrc.org/projects/captk/
 4. Update the version number and download links in the main [Readme file](https://github.com/CBICA/CaPTk/blob/master/Readme.md) copied from step 6 earlier.
 5. Commit and push these changes to the fork you want to instantiate the final PR from.
 6. Create the PR and wait for Azure to finish building it.
+7. Create the tag on GitHub:
+```powershell
+git tag -a X.Y.Z -m "put description of the version here"
+git push origin --tags
+```
 7. The ```CopyFilesOverSSH@0``` tasks in the [Azure Pipeline Config File](https://github.com/CBICA/CaPTk/blob/master/azure-pipelines.yml) should copy the created installer to the NITRC FTP site using the credentials defined on Azure DevOps.
