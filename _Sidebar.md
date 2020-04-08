@@ -3,7 +3,7 @@
 - [Updating Documentation](https://github.com/CBICA/CaPTk/wiki/Updating-Documentation)
 - [Adding/Updating Binaries](https://github.com/CBICA/CaPTk/blob/master/binaries/README.md)
 - [Creating a New Release](https://github.com/CBICA/CaPTk/wiki/Creating-a-new-Release)
-- [Setup Self hosting with Azure DevOps](https://github.com/CBICA/CaPTk/wiki/Setup-Self-hosting-with-Azure-DevOps)
+- [Setup Self-hosting with Azure DevOps](https://github.com/CBICA/CaPTk/wiki/Setup-Self-hosting-with-Azure-DevOps)
 
 # Superbuild
 - [Superbuild Dependency Managment](https://github.com/CBICA/CaPTk/tree/master/cmake_modules#superbuild)
