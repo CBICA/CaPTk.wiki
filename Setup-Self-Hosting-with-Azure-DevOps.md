@@ -26,6 +26,9 @@ If you selected **No** and want to test if the agent works, run `.\run.cmd` to s
 
 In both cases, for the agent to stay alive, the machine must be kept on running.
 
+## Current agent
+Agent `SBIA-PC132` is set up under **NgoPh** user account, running **interactively**. In case the machine is shut down or goes to sleep, the agent will stop running. To restart the agent, log into machine `SBIA-PC132`, find the agent inside user **NgoPh**, and rerun the agent using one of the methods described above.
+
 # Linux
 ## Download
 Make a directory called `vsts` (anywhere you want the agent located, but keep the path short).
@@ -57,6 +60,11 @@ Else, to start an interactive session, run `./run.sh`
 
 In both cases, for the agent to stay alive, the machine must be kept on running.
 
+## Current agent
+* Agent `ubuntu16.04-self-hosting` is set up under **cbica-devs** user account, running **as a service** inside the VM inside `crete`. In case the VM or `crete` is shut down or goes to sleep, the agent will stop running. To restart the agent, log into the machine, and the agent will restart automatically.
+
+* Agent `SBIA-PC152` is set up under **Alex's** user account, running **as a service**. In case the machine is shut down or goes to sleep, the agent will stop running. To restart the agent, log into the machine `SBIA-PC152`, and the agent will restart automatically.
+
 # macOS
 ## Download
 Make a directory called `vsts` (anywhere you want the agent located, but keep the path short).
@@ -87,5 +95,8 @@ Run `sudo ./svc.sh stop` to stop.
 Else, to start an interactive session, run `./run.sh` 
 
 In both cases, for the agent to stay alive, the machine must be kept on running.
+
+## Current agent
+Agent `cbica-osx2` is set up under **NgoPh** user account, running **interactively**. In case the machine is shut down or goes to sleep, the agent will stop running. To restart the agent, log into machine `cbica-osx2`, find the agent inside user **NgoPh**, and rerun the agent using one of the methods described above.
 
 Other information can be found [here](https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/agents?view=azure-devops&tabs=browser)
