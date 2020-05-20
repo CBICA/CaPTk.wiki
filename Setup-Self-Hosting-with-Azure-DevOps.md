@@ -13,7 +13,8 @@ The organization/server URL is https://dev.azure.com/CBICA/
 
 For authorization method, select **PAT** (default) and the token is `wje6v7sj5ntglbpsexgf3e4nuww2evrytf24wz6oe4btibdr5ijq`
 
-The agent pool name is `Windows` (case sensitive)
+The agent pool name is from this list https://dev.azure.com/CBICA/CaPTk/_settings/agentqueues
+Select one (not the default OS pools, but the pools with the OS name and distribution version, and they are case sensitive)
 
 Keep `_work` as default and machine name as default (or you can pick one you like, as long as the name has not existed)
 
@@ -27,7 +28,7 @@ If you selected **No** and want to test if the agent works, run `.\run.cmd` to s
 In both cases, for the agent to stay alive, the machine must be kept on running.
 
 ## Current agent
-Agent `SBIA-PC132` is set up under **NgoPh** user account, running **interactively**. In case the machine is shut down or goes to sleep, the agent will stop running. To restart the agent, log into machine `SBIA-PC132`, find the agent inside user **NgoPh**, and rerun the agent using one of the methods described above.
+Agent `SBIA-PC132` in pool `Windows` is set up under **NgoPh** user account, running **interactively**. In case the machine is shut down or goes to sleep, the agent will stop running. To restart the agent, log into machine `SBIA-PC132`, find the agent inside user **NgoPh**, and rerun the agent using one of the methods described above.
 
 # Linux
 ## Download
@@ -44,7 +45,8 @@ The organization/server URL is https://dev.azure.com/CBICA/
 
 For authorization method, select **PAT** (default) and the token is `wje6v7sj5ntglbpsexgf3e4nuww2evrytf24wz6oe4btibdr5ijq`
 
-The agent pool name is `Linux` (case sensitive)
+The agent pool name is from this list https://dev.azure.com/CBICA/CaPTk/_settings/agentqueues
+Select one (not the default OS pools, but the pools with the OS name and distribution version, and they are case sensitive)
 
 Keep `_work` as default and machine name as default (or you can pick one you like, as long as the name has not existed)
 
@@ -61,9 +63,11 @@ Else, to start an interactive session, run `./run.sh`
 In both cases, for the agent to stay alive, the machine must be kept on running.
 
 ## Current agent
-* Agent `ubuntu16.04-self-hosting` is set up under **cbica-devs** user account, running **as a service** inside the VM inside `crete`. In case the VM or `crete` is shut down or goes to sleep, the agent will stop running. To restart the agent, log into the machine, and the agent will restart automatically.
+* Agent `ubuntu16.04-self-hosting` in pool `Ubuntu_16.04` is set up under **cbica-devs** user account, running **as a service** inside the VM inside `crete`. In case the VM or `crete` is shut down or goes to sleep, the agent will stop running. To restart the agent, log into the machine, and the agent will restart automatically.
 
-* Agent `SBIA-PC152` is set up under **Alex's** user account, running **as a service**. In case the machine is shut down or goes to sleep, the agent will stop running. To restart the agent, log into the machine `SBIA-PC152`, and the agent will restart automatically.
+* Agent `SBIA-PC152` (to be moved to pool `Ubuntu_18.04) is set up under **Alex's** user account, running **as a service**. In case the machine is shut down or goes to sleep, the agent will stop running. To restart the agent, log into the machine `SBIA-PC152`, and the agent will restart automatically.
+
+* Agents `cubic-login*` (to be moved to pools `CentOS*`) are set up under a service account running in the `Cluster`.
 
 # macOS
 ## Download
@@ -97,6 +101,8 @@ Else, to start an interactive session, run `./run.sh`
 In both cases, for the agent to stay alive, the machine must be kept on running.
 
 ## Current agent
-Agent `cbica-osx2` is set up under **NgoPh** user account, running **interactively**. In case the machine is shut down or goes to sleep, the agent will stop running. To restart the agent, log into machine `cbica-osx2`, find the agent inside user **NgoPh**, and rerun the agent using one of the methods described above.
+* Agent `cbica-osx2` in the pool `macOS_10.13` is set up under **NgoPh** user account, running **interactively**. In case the machine is shut down or goes to sleep, the agent will stop running. To restart the agent, log into machine `cbica-osx2`, find the agent inside user **NgoPh** at `/Users/nogph/Desktop/vsts-agent-osx-{version}`, and rerun the agent using one of the methods described above. If ran **interactively**, make sure to run it with the `nohup` command: `nohup ./run.sh 1> run.out 2>&1 &`
+
+* Agent `cbica-osx3` in the pool `macOS_10.14` is set up under **NgoPh** user account, running **interactively**. In case the machine is shut down or goes to sleep, the agent will stop running. To restart the agent, log into machine `cbica-osx3`, find the agent inside user **NgoPh** at `/Users/nogph/Desktop/vsts-agent-osx-{version}`, and rerun the agent using one of the methods described above. If ran **interactively**, make sure to run it with the `nohup` command: `nohup ./run.sh 1> run.out 2>&1 &`
 
 Other information can be found [here](https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/agents?view=azure-devops&tabs=browser)
