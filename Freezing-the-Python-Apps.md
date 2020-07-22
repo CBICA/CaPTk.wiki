@@ -1,5 +1,5 @@
 # Overview
-"Freezing" a python application refers to the process of starting from a python script (or set of scripts) and creating an executable program that can be run on any machine. Several software packages can do this, but they differ in scope and focus. For our current programs we use PyInstaller (DeepMedic, Theia) and Nuitka (Confetti). Generally PyInstaller is the preferred mechanism, but Nuitka is useful when Python 2.7 or older code needs to be supported.
+"Freezing" a python application refers to the process of starting from a python script (or set of scripts) and creating an executable program that can be run on another machine without requiring them to install dependencies, or even Python itself. Several software packages can do this, but they differ in scope and focus. For our current programs we use PyInstaller (DeepMedic, Theia) and Nuitka (Confetti). Generally PyInstaller is the preferred mechanism, but Nuitka is useful when Python 2.7 or older code needs to be supported.
 
 Apps frozen in this way can be added to CaPTk as binaries.
 
