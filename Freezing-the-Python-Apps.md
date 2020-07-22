@@ -14,10 +14,10 @@ Do note that since PyInstaller copies parts of python from your machine, you mus
 # Nuitka
 Nuitka can also be installed through pip. In fact, it is highly recommended that you ensure Nuitka is running from the same version of python that you are attempting to freeze code from. However, nuitka lacks the specification file concept. Instead you will need to pass command line arguments. Also, unlike PyInstaller Nuitka does not generate a single-file executable. Rather, it creates a "MyPythonApp.dist" folder containing all the shared objects as well as an executable. As long as the contents of this folder are kept intact, the executable will run alongside them. As with PyInstaller, nuitka will copy dependencies from your machine, so make sure you have all dependencies (and correct versions of them) required.
 
-## Theia Notes
+## Building Theia with PyInstaller
 Use PyInstaller the Theia_Windows.spec file in theia_source. Keep in mind that the versioning for VTK is very finicky -- if you are running python 3.6 or 3.7, then VTK 7.11.1 will NOT be available through pip. However, experimentation has revealed that VTK 8.1.2 is available on pip for these versions and does not break the PyInstaller functionality. Be warned that later versions of VTK include some functionality that breaks PyInstaller.
 
-## Confetti Notes
+## Building ConfettiGUI with Nuitka
 Note that on Linux, ConfettiGUI is distributed as a .py script file with CaPTk. Creating the ConfettiGUI.exe executable only needs to be done for Windows. The below instructions work as of 7/22/2020, but as the dependencies are very old this may get more difficult as time goes on. Nevertheless, the below instructions should help make this as painless as possible.
 
 ### Getting ConfettiGUI.exe built on Windows
