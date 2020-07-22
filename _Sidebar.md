@@ -4,6 +4,7 @@
 - [Adding/Updating Binaries](https://github.com/CBICA/CaPTk/blob/master/binaries/README.md)
 - [Creating a New Release](https://github.com/CBICA/CaPTk/wiki/Creating-a-new-Release)
 - [Setup Self-hosting with Azure DevOps](https://github.com/CBICA/CaPTk/wiki/Setup-Self-hosting-with-Azure-DevOps)
+- [Freezing the Python Apps](https://github.com/CBICA/CaPTk/wiki/Freezing-the-Python-Apps)
 
 # Superbuild
 - [Superbuild Dependency Managment](https://github.com/CBICA/CaPTk/tree/master/cmake_modules#superbuild)
