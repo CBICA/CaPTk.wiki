@@ -4,6 +4,8 @@ Make a directory called `vsts` (anywhere you want the agent located, but keep th
 
 Download the agent at https://vstsagentpackage.azureedge.net/agent/2.165.2/vsts-agent-win-x64-2.165.2.zip
 
+If on Windows 7 (as SBIA-PC132 is), instead download https://vstsagentpackage.azureedge.net/agent/2.165.1/vsts-agent-win-x64-2.165.1.zip 
+
 Extract the archive inside `vsts`.
 
 ## Configuration
