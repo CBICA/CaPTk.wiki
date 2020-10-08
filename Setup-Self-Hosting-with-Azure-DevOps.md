@@ -108,3 +108,11 @@ In both cases, for the agent to stay alive, the machine must be kept on running.
 * Agent `cbica-osx3` in the pool `macOS_10.14` is set up under **NgoPh** user account, running **interactively**. In case the machine is shut down or goes to sleep, the agent will stop running. To restart the agent, log into machine `cbica-osx3`, find the agent inside user **NgoPh** at `/Users/ngoph/Desktop/vsts-agent-osx-{version}`, and rerun the agent using one of the methods described above. If ran **interactively**, make sure to run it with the `nohup` command: `nohup ./run.sh 1> run.out 2>&1 &`
 
 Other information can be found [here](https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/agents?view=azure-devops&tabs=browser)
+
+
+# Docker builds on Azure
+As of 10/8/2020, the Self-Hosted Ubuntu 16.04 job in the Azure build pipeline now builds and pushes a docker image to the [Docker Hub repo](https://hub.docker.com/r/cbica/captk). This task only runs on a manual build or when a scheduled build is triggered (as of 10/8/2020 this is nightly, at midnight to 1AM Eastern time). This requires the Docker CLI to be installed on the build agent. 
+
+Currently this agent is the ubuntu16.04-self-hosting VM under Crete. See [this page](https://docs.docker.com/engine/install/ubuntu/) for instructions on installing the Docker CLI to other machines.  
+
+If you wish to add the Docker build+push task to another agent pool, you can simply copy the relevant task in azure-pipelines.yml to the other section. 
