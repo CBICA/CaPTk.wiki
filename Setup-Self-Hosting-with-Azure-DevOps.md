@@ -111,7 +111,7 @@ Other information can be found [here](https://docs.microsoft.com/en-us/azure/dev
 
 
 # Docker builds on Azure
-As of 10/8/2020, the Self-Hosted Ubuntu 16.04 job in the Azure build pipeline now builds and pushes a docker image to the [Docker Hub repo](https://hub.docker.com/r/cbica/captk). This task only runs on a manual build or when a scheduled build is triggered (as of 10/8/2020 this is nightly, at midnight to 1AM Eastern time). This requires the Docker CLI to be installed on the build agent. 
+As of 2020/10/08, the Self-Hosted Ubuntu 16.04 job in the Azure build pipeline now builds and pushes a docker image to the [Docker Hub repo](https://hub.docker.com/r/cbica/captk). This task only runs on a manual build or when a scheduled build is triggered (as of 2020/10/08 this is nightly, at midnight to 1AM Eastern time). This requires the Docker CLI to be installed on the build agent. 
 
 Currently this agent is the ubuntu16.04-self-hosting VM under Crete. See [this page](https://docs.docker.com/engine/install/ubuntu/) for instructions on installing the Docker CLI to other machines.  
 
