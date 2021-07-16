@@ -13,7 +13,7 @@ Inside `vsts`, run `.\config.cmd`. This will initiate the configuration process.
 
 The organization/server URL is https://dev.azure.com/CBICA/
 
-For authorization method, select **PAT** (default) and the token is `wje6v7sj5ntglbpsexgf3e4nuww2evrytf24wz6oe4btibdr5ijq`
+For authorization method, select **PAT** (default) generate & use a [Personal Access Token](https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/agents?view=azure-devops&tabs=browser#authentication).
 
 The agent pool name is from this list https://dev.azure.com/CBICA/CaPTk/_settings/agentqueues
 Select one (not the default OS pools, but the pools with the OS name and distribution version, and they are case sensitive)
