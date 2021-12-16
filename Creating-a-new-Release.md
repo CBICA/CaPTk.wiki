@@ -1,30 +1,40 @@
-This page showcases the steps one needs to follow to create a new release for CaPTk. It is done in the form of a final PR before each release (since the master is protected).
+This page highlights the steps one needs to follow to create a new release for CaPTk. It is done in the form of a final PR before each release (since the master is protected).
 
 ## NITRC
 
 Project Page is https://www.nitrc.org/projects/captk/
 
 0. Ensure you have admin or maintainer level access before proceeding.
-1. Follow the prompts under "Downloads > Admin" to Create the new release.
-2. Add all relevant information (release notes, changelog, so on).
-3. Add URLs as download options, i.e., For **Windows x64**, the FTP link will be "ftp://www.nitrc.org/home/groups/captk/downloads/CaPTk_X.Y.Z_Installer.exe"
-4. Ensure there are 3 files present in the release, 1 each for Windows, Linux and macOS.
-5. Once the release is created, you have the option to keep it hidden (this can be done for testing the downloads)
-6. Copy the NITRC-generated links for all 3 platforms. For example, for **Windows x64** on the **1.7.5** release, it is "https://www.nitrc.org/frs/downloadlink.php/11643". This is needed to be put into GitHub's Readme.
+1. To create a new numbered release:
+  - Follow the prompts under "Downloads > Admin" to create the new numbered release and give the appropriate alpha/beta/RC/final designation.
+  - Add all relevant information (release notes, changelog, so on).
+  - Add URLs as download options (use one of the older release links to create the NITRC-generated links).
+    - Ensure there are 3 files present in the release, 1 each for Windows, Linux and macOS.
+  - Once a new numbered release has been created, the NITRC-generated links become active, and they are used to track downloads.
+  - Once the release is created, you have the option to keep it hidden (this can be done for testing the download mechanism).
+  - Use the NITRC-generated links for all 3 platforms, and update GitHub's main [main Readme.md file](https://github.com/CBICA/CaPTk/blob/master/Readme.md).
+    - For example, for **Windows x64** on the **1.8.2** release, it is **"https://www.nitrc.org/frs/downloadlink.php/12376"**. 
+2. To update a previous numbered release with a new alpha/beta/RC/final designation:
+  - Go to "Downloads > Admin".
+  - Select "Edit existing release".
+  - Select appropriate numbered release and then "Edit".
+  - If applicable, update the information (release date, changelog, so on) for the release
+  - Update the files links (after they are [uploaded to the NITRC servers](https://github.com/CBICA/CaPTk/wiki/Creating-a-new-Release#upload-to-nitrc))
 
 ## GitHub
 
-1. Ensure all Pull Requests have been merged
-2. Change the version to what you need in main CMake file [[ref](https://github.com/CBICA/CaPTk/blob/master/CMakeLists.txt#L14)]
-3. Generate the Documentation pages corresponding to the new version [[ref](https://github.com/CBICA/CaPTk/wiki/Updating-Documentation)
-4. Update the version number and download links in the main [Readme file](https://github.com/CBICA/CaPTk/blob/master/Readme.md) copied from step 6 earlier.
-5. Commit and push these changes to the fork you want to instantiate the final PR from.
-6. Create the PR and wait for Azure to finish building it.
-7. Create the tag on GitHub:
+- Change version in [CMakeLists.txt](https://github.com/CBICA/CaPTk/blob/master/CMakeLists.txt).
+- If creating a new numbered release, update the download links in [Readme.md](https://github.com/CBICA/CaPTk/blob/master/Readme.md).
+- Build documentation locally, so that the html files are updated.
+- Create the pull request (this will update the documentation and create new builds on Azure).
+- [Publish installers to NITRC](https://github.com/CBICA/CaPTk/wiki/Creating-a-new-Release#upload-to-nitrc).
+- Create the tag on GitHub:
 ```powershell
 git tag -a X.Y.Z -m "put description of the version here"
 git push origin --tags
 ```
-7. The ```CopyFilesOverSSH@0``` tasks in the [Azure Pipeline Config File](https://github.com/CBICA/CaPTk/blob/master/azure-pipelines.yml) should copy the created installer to the NITRC FTP site using the credentials defined on Azure DevOps.
-8. Create the CentOS7 installer manually (until https://github.com/CBICA/CaPTk/pull/1083 is merged) and publish that on NITRC.
-9. Add a new "GitHub release" on https://github.com/CBICA/CaPTk/releases associating it with the tag created in #7
+
+## Upload to NITRC
+
+- Once builds are finished, download artifacts locally.
+- Copy the installers to the NITRC location **"/home/groups/captk/htdocs"** (this is the new secure location in NITRC).
