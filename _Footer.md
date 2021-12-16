@@ -1,1 +1,1 @@
-CaPTk, 2020 | [About CaPTk](https://www.cbica.upenn.edu/captk) | Please report any issues [here](https://github.com/CBICA/CaPTk/issues)
+CaPTk, 2022 | [About CaPTk](https://www.cbica.upenn.edu/captk) | Please report any issues [here](https://github.com/CBICA/CaPTk/issues)
