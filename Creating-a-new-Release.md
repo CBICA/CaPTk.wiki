@@ -24,7 +24,7 @@ Project Page is https://www.nitrc.org/projects/captk/
 ## GitHub
 
 - Change version in [CMakeLists.txt](https://github.com/CBICA/CaPTk/blob/master/CMakeLists.txt).
-- Update versions in all [pre-packaged models](https://github.com/CBICA/CaPTk/tree/master/data/deepMedic/saved_models)
+- Update versions in all pre-packaged models (currently, we only have [DeepMedic models](https://github.com/CBICA/CaPTk/tree/master/data/deepMedic/saved_models)).
 - If creating a new numbered release, update the download links in [Readme.md](https://github.com/CBICA/CaPTk/blob/master/Readme.md).
 - Build documentation locally, so that the html files are updated.
 - Create the pull request (this will update the documentation and create new builds on Azure).
