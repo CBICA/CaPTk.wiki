@@ -1,5 +1,10 @@
 This page highlights the steps one needs to follow to create a new release for CaPTk. It is done in the form of a final PR before each release (since the master is protected).
 
+## Source level checks
+
+Make sure model files have been updated to reflect the most recent major/minor/patch versions.
+So, for example, if you are updating from 1.9.0 to 1.9.1.Alpha, update the model version numbers to "1.9.1".
+
 ## NITRC
 
 Project Page is https://www.nitrc.org/projects/captk/
